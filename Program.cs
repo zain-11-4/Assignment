@@ -40,13 +40,26 @@ namespace Assignment
             #endregion
 
             #region Q4
-            var ProductNum = Source.ProductList
-                .Select((x, i) => $"{i + 1} , {x.ProductName}");
-            foreach(var item in ProductNum)
+            //var ProductNum = Source.ProductList
+            //    .Select((x, i) => $"{i + 1} , {x.ProductName}");
+            //foreach(var item in ProductNum)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region Q5
+            String[] Arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
+            var array = Arr
+                .OrderBy(x=>x.Count())
+                .ThenBy(x => x, StringComparer.OrdinalIgnoreCase) ;
+
+            foreach(var item in array)
             {
                 Console.WriteLine(item);
             }
             #endregion
+
 
 
         }
